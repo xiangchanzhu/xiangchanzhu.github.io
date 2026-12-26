@@ -6,8 +6,8 @@
 
 ## 更新主页
 
-1. 在 `publications.json` 中维护论文。列表按文件顺序显示，预印本置顶。请保留作者原序、数学符号及姓名重音。年份使用数字，`arxiv` 和 `doi` 仅填写编号，没有时留空字符串。
-2. 论文的 `status` 可填 `preprint` 或 `published`。研究方向 `topic` 可填 `spde`、`quantum`、`fluids` 或 `analysis`。个人履历和中英文文案在 `scripts/build.mjs` 中。
+1. 在 `publications.json` 中维护论文。所有论文按年份倒序显示，同一年份内沿用文件中的顺序。请保留作者原序、数学符号及姓名重音。年份使用数字，`arxiv` 和 `doi` 仅填写编号，没有时留空字符串。
+2. 论文的 `status` 可填 `preprint` 或 `published`，用于显示预印本说明或期刊信息。研究项目、研讨会、个人履历和中英文文案在 `scripts/build.mjs` 中。
 3. 在根目录运行 `node scripts/build.mjs` 重新生成 `index.html`、`zh.html` 和页首图形。只需 Node.js，无需安装依赖。
 4. 打开两个页面核对结果，提交修改和生成的文件，推送至 `main`。
 
@@ -18,5 +18,6 @@
 - [数学院个人主页](http://homepage.amss.ac.cn/research/homePage/97bae54f3b944ea2a59439c2698a070a/myHomePage.html)提供照片、教育与工作经历、研究方向和论文目录。
 - [数学院英文教师名录](https://english.amss.cas.cn/people/faculty/)和[国科大导师主页](https://people.ucas.ac.cn/~0066827)提供职称和联系方式。
 - 论文链接对应 arXiv 和出版方的 DOI，出版年优先采用卷期年份。
+- [Humanize Anderson](https://github.com/Humanize-Math/Humanize-Anderson) 提供四维椭圆型 Anderson 模型的论文初稿与 Lean 4 形式化证明。
 - [随机分析线上研讨会](https://math.bit.edu.cn/en/Research/Seminars/5c36b861c2724cb49e55e3f7db3f7902.htm)由北京理工大学数学与统计学院发布。
 - 页面布局参考 [Rongchan Zhu 的学术主页](https://rongchanzhu.github.io/)。
