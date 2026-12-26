@@ -107,7 +107,7 @@ nav {
   font-weight:600;
   white-space:nowrap;
 }
-#sections { gap:clamp(18px, 2.45vw, 36px) }
+#sections { gap:clamp(18px, 2.15vw, 31px) }
 #sections a { color:var(--ink); min-height:var(--nav); position:relative }
 #sections a:hover,#sections a[aria-current] { color:var(--blue); text-decoration:none }
 #sections a[aria-current]::after {
@@ -172,9 +172,8 @@ aside h2::after { display:none }
 .date { display:block; font-size:.878rem; color:var(--blue); font-weight:600; margin-bottom:3px }
 .timeline strong { font-size:1rem; line-height:1.4; display:block; font-weight:600; color:var(--ink); margin-bottom:3px }
 .timeline small { display:block; font-size:.89rem; margin-top:1px }
-aside p, address { margin-top:15px; font-style:normal }
+aside p { margin-top:15px }
 .archive { display:flex; flex-wrap:wrap; gap:6px 15px; margin-top:9px; font-size:.91rem }
-address a { display:inline-block; margin-top:9px }
 
 /* Bibliography */
 .filters { margin:18px 0 2px; font-size:.955rem }
@@ -204,7 +203,6 @@ address a { display:inline-block; margin-top:9px }
 .paper h3 a { color:var(--ink) }
 .paper h3 a:hover { color:var(--blue) }
 .authors,.journal { margin-top:5px; color:var(--muted) }
-.authors strong { font-weight:600; color:var(--text) }
 .journal { font-style:italic }
 .paper-links { display:flex; gap:15px; flex-wrap:wrap; margin-top:8px; align-items:center; line-height:1.5; font-size:.9rem; font-weight:500 }
 .paper-links span { font-style:italic; color:var(--muted) }
@@ -246,7 +244,7 @@ html[lang=zh-Hans] #about p { line-height:1.9 }
   .links { align-items:start; flex-direction:column; gap:12px; margin-top:14px }
   .profiles { padding:0; border:0 }
 }
-@media (max-width:1000px) {
+@media (max-width:1070px) {
   .js .menu-button { display:flex; height:var(--nav); color:var(--ink) }
   .js #sections {
     display:none; position:absolute; top:calc(100% - 6px); left:0; right:0; background:white;

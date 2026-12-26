@@ -6,8 +6,8 @@
 
 ## 更新主页
 
-1. 在 `publications.json` 中维护论文。所有论文按年份倒序显示，同一年份内沿用文件中的顺序。请保留作者原序、数学符号及姓名重音。年份使用数字，`arxiv` 和 `doi` 仅填写编号，没有时留空字符串。
-2. 论文的 `status` 可填 `preprint` 或 `published`，用于显示预印本说明或期刊信息。研究项目、研讨会、个人履历和中英文文案在 `scripts/build.mjs` 中。
+1. 在 `publications.json` 中维护论文。所有论文按年份倒序显示，同一年份内沿用文件中的顺序。请按论文署名顺序填写包括 Xiangchan Zhu 在内的完整作者名单，姓名间用英文逗号分隔。生成页面时自动仅列合作者。年份使用数字，`arxiv` 和 `doi` 仅填写编号，没有时留空字符串。
+2. 论文的 `status` 可填 `preprint` 或 `published`，用于显示预印本说明或期刊信息。研究项目、研讨会、个人履历、编委任职和中英文文案在 `scripts/build.mjs` 中。
 3. 在根目录运行 `node scripts/build.mjs` 重新生成 `index.html`、`zh.html` 和页首图形。只需 Node.js，无需安装依赖。
 4. 打开两个页面核对结果，提交修改和生成的文件，推送至 `main`。
 

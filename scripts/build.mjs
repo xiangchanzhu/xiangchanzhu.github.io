@@ -16,10 +16,12 @@ const archive = [
   'kyxs/xsbg/3f5809dd6633420e9645f656b10f2e26'
 ];
 const email = 'zhuxiangchan@amss.ac.cn';
+const owner = 'Xiangchan Zhu';
+const authorNames = paper => paper.authors.split(',').map(name => name.trim());
 papers.sort((a, b) => b.year - a.year);
 const ids = new Set();
 for (const p of papers) {
-  if (!p.title || !p.authors.includes('Xiangchan Zhu') || !Number.isInteger(p.year) ||
+  if (!p.title || !authorNames(p).includes(owner) || !Number.isInteger(p.year) ||
       !['preprint', 'published'].includes(p.status) ||
       !(p.doi || p.arxiv || p.url) || (p.url && !p.url.startsWith('https://'))) throw Error('Invalid entry: ' + p.title);
   for (const id of [p.doi, p.arxiv].filter(Boolean)) {
@@ -39,6 +41,7 @@ const drawings = {
   reset: '<path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/>',
   school: '<path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6c5 3.5 9 3.5 14 0v-6m3-1v6"/>',
   job: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 3 20 0m-10 1v3"/>',
+  book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>'
 };
 const icon = name => `<svg aria-hidden="true" class="icon ${name}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${drawings[name]}</svg>`;
@@ -50,7 +53,7 @@ function render(zh) {
   const label = {
     about: t('About', '个人简介'), projects: t('Projects','研究项目'), publications: t('Publications','学术论文'),
     education: t('Education','教育经历'), appointments: t('Appointments','工作经历'),
-    contact: t('Contact','联系方式')
+    editorial: t('Editorial Service','期刊编委')
   };
   const nav = Object.entries(label).map(([id,name]) =>
     `<a href="#${id}"${id === 'about' ? ' aria-current="location"' : ''}>${name}</a>`).join('\n      ');
@@ -72,12 +75,19 @@ function render(zh) {
     [t('May 2014 – Dec 2015','2014.05 – 2015.12'), t('Lecturer','讲师'), bjtu],
     [t('Jun 2012 – May 2014','2012.06 – 2014.05'), t('Postdoctoral Researcher','博士后'), bjtu]
   ];
+  const editorial = [
+    [t('Since 2024','2024 年起'), t('Potential Analysis','《Potential Analysis》'), t('Editorial Board Member','编委')],
+    [t('From 2027','2027 年起'), t('Acta Mathematicae Applicatae Sinica','《应用数学学报》（中英文版）'), t('Editorial Board Member, Chinese and English editions','编委')]
+  ];
   function timeline(items) {
     return `<ol class="timeline">${items.map(([date,role,school,extra]) => `
         <li><span class="date">${date}</span><strong>${role}</strong>${school}${extra ? `<small>${extra}</small>` : ''}</li>`).join('')}
       </ol>`;
   }
   function paper(p) {
+    const collaborators = authorNames(p).filter(name => name !== owner);
+    const names = esc(collaborators.join(t(', ', '、')));
+    const byline = collaborators.length ? `<p class="authors">${t('with ' + names, '与 ' + names + ' 合作')}</p>` : '';
     const preprint = p.status === 'preprint';
     const arxiv = 'https://arxiv.org/abs/' + p.arxiv;
     const doi = 'https://doi.org/' + p.doi;
@@ -91,7 +101,7 @@ function render(zh) {
           <span class="year">${p.year}</span>
           <div>
             <h3 lang="en"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>
-            <p class="authors" lang="en">${esc(p.authors).replace('Xiangchan Zhu','<strong>Xiangchan Zhu</strong>')}</p>${preprint ? '' : `
+            ${byline}${preprint ? '' : `
             <p class="journal" lang="en">${esc(p.venue)} (${p.year})</p>`}
             <div class="paper-links">${preprint ? `<span>${t('Preprint','预印本')}</span>` : ''}${links.join(' ')}</div>
           </div>
@@ -113,7 +123,7 @@ function render(zh) {
   <link rel="alternate" hreflang="en" href="${homepage}">
   <link rel="alternate" hreflang="zh-Hans" href="${homepage}zh.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
@@ -185,17 +195,15 @@ function render(zh) {
       <h2>${icon('job')}${t('Academic Appointments','工作经历')}</h2>
       ${timeline(jobs)}
     </section>
+    <section id="editorial">
+      <h2>${icon('book')}${label.editorial}</h2>
+      ${timeline(editorial)}
+    </section>
     <section id="webinar">
       <h2>${icon('calendar')}${t('Stochastic Webinar','随机分析研讨会')}</h2>
       <p>${t('I co-organize the Webinar on Stochastic Analysis.','我与合作者共同组织随机分析线上研讨会。')}</p>
       <p>${external(webinar,t('2026 seminar schedule','2026 年研讨会日程'))}</p>
       <div class="archive">${pastWebinars}</div>
-    </section>
-    <section id="contact">
-      <h2>${icon('mail')}${label.contact}</h2>
-      <address>${t('Room S724, South Building<br>Academy of Mathematics and Systems Science, Chinese Academy of Sciences<br>55 Zhongguancun East Road, Haidian<br>Beijing 100190, China','北京市海淀区中关村东路 55 号<br>中国科学院数学与系统科学研究院<br>南楼 S724 室，邮编 100190')}<br>
-      <a href="mailto:${email}">${email}</a></address>
-      <p>${external('https://people.ucas.ac.cn/~0066827',t('UCAS faculty profile','国科大导师主页'))}</p>
     </section>
   </aside>
 </main>
