@@ -8,10 +8,16 @@
 
 1. 在 `publications.json` 中维护论文。所有论文按年份倒序显示，同一年份内沿用文件中的顺序。请按论文署名顺序填写包括 Xiangchan Zhu 在内的完整作者名单，姓名间用英文逗号分隔。生成页面时自动仅列合作者。年份使用数字，`arxiv` 和 `doi` 仅填写编号，没有时留空字符串。
 2. 论文的 `status` 可填 `preprint` 或 `published`，用于显示预印本说明或期刊信息。研究项目、研讨会、个人履历、编委任职和中英文文案在 `scripts/build.mjs` 中。
-3. 在根目录运行 `node scripts/build.mjs` 重新生成 `index.html`、`zh.html` 和页首图形。只需 Node.js，无需安装依赖。
+3. 在根目录运行 `node scripts/build.mjs` 重新生成 `index.html` 和 `zh.html`。只需 Node.js，无需安装依赖。
 4. 打开两个页面核对结果，提交修改和生成的文件，推送至 `main`。
 
 布局和交互分别在 `assets/site.css` 与 `assets/site.js`。站内检索在浏览器本地完成。关闭 JavaScript 后仍能阅读完整论文列表。
+
+## 墨青山岚 · 水镜
+
+中英文页首共用 [山水背景](assets/ink-lake.webp)。山脊由一段段布朗桥连接而成。湖面的波纹取自一维随机热方程的数值模拟，模拟结果用来调节山影的位置和水面反光的亮度。
+
+日常更新可直接使用仓库中的图片。仅在需要重新绘制背景时，安装 `sharp` 后运行 `node scripts/ink-lake.cjs`，即可生成新的 `assets/ink-lake.webp`。
 
 ## 资料来源
 

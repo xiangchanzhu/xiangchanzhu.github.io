@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { waves } from './waves.mjs';
 
 const file = path => new URL('../' + path, import.meta.url);
 const papers = JSON.parse(readFileSync(file('publications.json'), 'utf8'));
@@ -119,12 +118,12 @@ function render(zh) {
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta name="author" content="Xiangchan Zhu">
-  <meta name="theme-color" content="#103556">
+  <meta name="theme-color" content="#0e3540">
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="en" href="${homepage}">
   <link rel="alternate" hreflang="zh-Hans" href="${homepage}zh.html">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=4">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=5">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
@@ -215,5 +214,4 @@ function render(zh) {
 }
 writeFileSync(file('index.html'), render(false));
 writeFileSync(file('zh.html'), render(true));
-writeFileSync(file('assets/waves.svg'), waves());
 console.log(`Generated both pages with ${papers.length} papers.`);

@@ -1,29 +1,33 @@
 /* Type and page geometry */
 :root {
-  --ink: #132f4c;
-  --text: #33475c;
-  --muted: #566a7e;
-  --blue: #185e9c;
-  --accent: #216fb0;
-  --line: #dce5ef;
+  --ink: #123941;
+  --text: #324a4d;
+  --muted: #4a6568;
+  --link: #10686a;
+  --accent: #20847e;
+  --line: #dce5e1;
   --serif: Georgia, "Times New Roman", "Songti SC", "STSong", SimSun, serif;
   --pad: clamp(24px, 2.65vw, 34px);
   --nav: 58px;
-  --shadow: 0 3px 12px #16375b06, 0 1px 3px #16375b04, 0 0 0 1px #21466510;
+  --mast: #0e3540;
+  --page: #fffefa;
+  --side: #f5f8f5;
+  --tint: #e8f3f0;
+  --radius: 11px;
 }
 * { box-sizing: border-box }
 body {
   margin: 0 auto;
   max-width: 1248px;
   padding: 26px 26px 0;
-  background: #f3f6f9;
+  background: #f1f3ef;
   color: var(--text);
   font: 16px/1.6 "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   overflow-wrap: anywhere;
 }
 [hidden], html:not(.js) .enhanced { display:none !important }
 h1,h2,h3,p,ol { margin: 0 }
-a { color: var(--blue); text-decoration: none; text-underline-offset: .22em }
+a { color: var(--link); text-decoration: none; text-underline-offset: .22em }
 a:hover { text-decoration: underline }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #d99036; outline-offset: 3px }
 button, select, input { color:inherit; font:inherit; border:0; border-radius:0; padding:0; background:none }
@@ -43,21 +47,19 @@ section, .paper { scroll-margin-top: calc(var(--nav) + 22px) }
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  border-radius:14px 14px 0 0;
+  border-radius:var(--radius) var(--radius) 0 0;
   padding:32px calc(var(--pad) + 6px) 34px;
   color:#fff;
-  background:radial-gradient(ellipse at 87% 45%, #22588470, transparent 48%),
-             linear-gradient(110deg, #102d4b, #113c64 68%, #174e79);
-  box-shadow:var(--shadow);
+  background:var(--mast);
 }
 .profile::before {
   content:"";
   position:absolute;
   inset:0 0 0 auto;
   z-index:-1;
-  width:51%;
-  background:url("waves.svg") right center / 100% 100% no-repeat;
-  mask-image:linear-gradient(to right, transparent, #0002 22%, #000a 48%, black 70%);
+  width:54%;
+  background:url("ink-lake.webp") 78% 39% / cover no-repeat;
+  mask-image:linear-gradient(to right, transparent, #0004 25%, black 55%);
 }
 .portrait {
   width:clamp(146px, 13.5vw, 170px);
@@ -65,8 +67,8 @@ section, .paper { scroll-margin-top: calc(var(--nav) + 22px) }
   aspect-ratio:1;
   overflow:hidden;
   border-radius:50%;
-  border:3px solid #f6faff;
-  box-shadow:0 0 0 5px #f4fbff24, 0 6px 21px #021d3b40;
+  border:3px solid #f6faf3;
+  box-shadow:0 0 0 5px #ffffff28, 0 6px 21px #052c3640;
 }
 .portrait img {
   display:block;
@@ -81,43 +83,42 @@ h1 { font:400 clamp(44px, 4.65vw, 58px)/1.14 var(--serif); letter-spacing:-.033e
 h1 [lang="zh-Hans"] {
   display:inline-block;
   margin-left:.25em;
-  color:#deedff;
+  color:#ebdbb3;
   font:400 .55em/1.25 STKaiti,KaiTi,"Songti SC",SimSun,serif;
   letter-spacing:.1em;
   vertical-align:.115em;
 }
-.position { font-size:1.21rem; font-weight:500; line-height:1.5 }
-.position span { color:#9cc9fa; margin:0 .28em }
-.affiliation { font-size:1.02rem; color:#e0edfb; margin-top:1px }
+.position { font-size:1.21rem; font-weight:600; line-height:1.5 }
+.position span { color:#9ed0c8; margin:0 .28em }
+.affiliation { font-size:1.02rem; color:#cde7e2; margin-top:1px; text-wrap:balance }
 .links,.email,.profiles,.profiles a { display:flex; align-items:center }
 .links,.profiles { gap:22px; flex-wrap:wrap }
 .links { margin-top:22px; font-size:.953rem; line-height:1.35 }
 .email { gap:9px }
-.email svg { color:#c7e7ff }
-.links a { color:white }
-.profiles { padding-left:22px; border-left:1px solid #cde2fc65 }
-.links .out { color:#a5d6ff }
+.email svg { color:#cfebea }
+.links a { color:#e4f6f4 }
+.profiles { padding-left:22px; border-left:1px solid #d5ebe865 }
+.links .out { color:#b3deda }
 
 /* Section navigation */
 nav,#sections,.extras,nav a,.menu-button { display:flex; align-items:center }
 nav {
-  background:white;
+  background:var(--page);
   min-height:var(--nav);
   position:sticky;
   top:0;
   z-index:10;
-  border-radius:0 0 13px 13px;
-  box-shadow:var(--shadow);
+  border-bottom:1px solid var(--line);
   padding:0 var(--pad);
   justify-content:space-between;
   line-height:1.35;
-  font-size:.96rem;
+  font-size:clamp(.875rem, 1.24vw, .96rem);
   font-weight:600;
   white-space:nowrap;
 }
 #sections { gap:clamp(18px, 2.15vw, 31px) }
 #sections a { color:var(--ink); min-height:var(--nav); position:relative }
-#sections a:hover,#sections a[aria-current] { color:var(--blue); text-decoration:none }
+#sections a:hover,#sections a[aria-current] { color:var(--link); text-decoration:none }
 #sections a[aria-current]::after {
   content:""; position:absolute; inset:auto 0 0; height:3px;
   background:var(--accent); border-radius:2px 2px 0 0;
@@ -125,14 +126,14 @@ nav {
 .extras { gap:22px }
 .extras a { min-height:40px }
 .extras a .icon:first-child,.menu-button svg { margin-right:8px }
-.language { color:var(--ink); font-weight:500 }
+.language { color:var(--link); font-weight:500 }
 .language::before { content:""; display:block; height:18px; width:1px; background:var(--line); margin-right:22px }
 .menu-button { display:none }
 .webinar-nav, .webinar-nav summary { display:flex; align-items:center }
 .webinar-nav { gap:16px }
 .webinar-nav details { position:relative }
 .webinar-nav summary {
-  color:var(--blue); cursor:pointer; font-weight:500; list-style:none; min-height:40px;
+  color:var(--link); cursor:pointer; font-weight:500; list-style:none; min-height:40px;
   font-size:.94em; gap:4px;
 }
 .webinar-nav summary::-webkit-details-marker { display:none }
@@ -141,21 +142,23 @@ nav {
 .webinar-nav details[open] summary svg { transform:rotate(180deg) }
 .webinar-nav .archive {
   position:absolute; top:100%; right:0; margin:0; padding:8px;
-  background:white; border:1px solid var(--line); border-radius:9px;
-  box-shadow:0 6px 24px #123c641a; display:grid; grid-template-columns:repeat(3,60px); gap:1px;
+  background:var(--page); border:1px solid var(--line); border-radius:9px;
+  box-shadow:0 6px 24px #10353920; display:grid; grid-template-columns:repeat(3,60px); gap:1px;
 }
 .webinar-nav .archive a { justify-content:center; border-radius:5px }
-.webinar-nav .archive a:hover { background:#edf5fc }
+.webinar-nav .archive a:hover { background:var(--tint) }
 
 /* Research and CV */
 main {
   display:grid;
-  grid-template-columns:minmax(0,2fr) minmax(340px,1fr);
-  gap:22px;
-  margin-top:22px;
+  grid-template-columns:minmax(0,2fr) minmax(330px,1fr);
+  border-radius:0 0 var(--radius) var(--radius);
+  overflow:clip;
+  background:var(--page);
 }
-.panel { background:white; border-radius:12px; padding:24px var(--pad) 28px; box-shadow:var(--shadow); min-width:0 }
-#publications, aside { align-self:start }
+.panel { padding:24px var(--pad) 28px; min-width:0 }
+#publications, aside.panel { padding-top:16px }
+#publications { align-self:start }
 .panel section + section { margin-top:31px }
 h2 {
   display:flex;
@@ -172,21 +175,27 @@ h2::after { content:""; position:absolute; left:0; bottom:-1px; width:44px; heig
 #about p { font-size:1.07rem; line-height:1.75; margin-top:15px; text-wrap:pretty }
 #projects h3 { margin:14px 0 5px; font-size:1.115rem; line-height:1.4; font-weight:600 }
 #projects p { line-height:1.6; text-wrap:pretty }
-.side { padding-inline:clamp(23px,2.2vw,30px); color:var(--muted); font-size:.965rem }
+.side {
+  padding-inline:clamp(23px,2.2vw,30px);
+  color:var(--muted);
+  font-size:.965rem;
+  background:var(--side);
+  border-left:1px solid var(--line);
+}
 .side h2 { gap:10px; font-size:1.66rem }
-.side h2 .icon { color:var(--blue); width:24px; height:24px; stroke-width:1.65 }
+.side h2 .icon { color:var(--link); width:24px; height:24px; stroke-width:1.65 }
 .side h2::after { display:none }
 .timeline { list-style:none; margin:20px 0 0 5px; padding:0; line-height:1.48 }
 .timeline li { position:relative; padding:0 0 21px 21px }
 .timeline li:last-child { padding-bottom:0 }
 .timeline li:not(:last-child)::before {
-  position:absolute; content:""; top:10px; bottom:-10px; width:1px; left:0; background:#c9ddec;
+  position:absolute; content:""; top:10px; bottom:-10px; width:1px; left:0; background:#c6d9d3;
 }
 .timeline li::after {
   position:absolute; content:""; left:-5px; top:6px;
-  background:white; height:7px; width:7px; border:2px solid #3479b7; border-radius:50%;
+  background:var(--side); height:7px; width:7px; border:2px solid var(--accent); border-radius:50%;
 }
-.date { display:block; font-size:.88rem; color:var(--blue); font-weight:600; margin-bottom:4px; font-variant-numeric:tabular-nums }
+.date { display:block; font-size:.88rem; color:var(--link); font-weight:600; margin-bottom:4px; font-variant-numeric:tabular-nums }
 .timeline strong { font-size:1rem; line-height:1.4; display:block; font-weight:600; color:var(--ink); margin-bottom:3px }
 .timeline small { display:block; font-size:.89rem; margin-top:1px }
 aside p { margin-top:15px }
@@ -198,14 +207,14 @@ aside p { margin-top:15px }
 .filters label { display:flex; align-items:center; position:relative }
 .filters .search { position:absolute; pointer-events:none; color:var(--muted); left:13px; width:19px; height:19px }
 .filters input {
-  border-radius:8px; border:1px solid #d6e0ea; background:#f8fafc; height:38px; width:100%;
+  border-radius:8px; border:1px solid #d6e3df; background:#f7faf7; height:38px; width:100%;
   appearance:none; padding:0 12px 0 41px; text-overflow:ellipsis;
 }
-.filters input::placeholder { color:#6c7d91; opacity:1 }
-.filters input:hover { border-color:#88a7c3 }
+.filters input::placeholder { color:var(--muted); opacity:1 }
+.filters input:hover { border-color:#7baea5 }
 .filters input:focus { background:white }
 .results { display:flex; justify-content:space-between; margin-top:16px; font-size:.9rem; color:var(--muted); align-items:center }
-.results button { font-weight:600; color:var(--blue) }
+.results button { font-weight:600; color:var(--link) }
 .results button:hover { text-decoration:underline }
 .results svg { margin-right:5px }
 .papers { list-style:none; padding:0 }
@@ -219,13 +228,13 @@ aside p { margin-top:15px }
 .paper:last-child { border-bottom:0; padding-bottom:0 }
 .year {
   display:inline-block; align-self:start; text-align:center;
-  color:#225d90; background:#eef5fb; border-radius:5px;
+  color:var(--link); background:var(--tint); border-radius:5px;
   font-size:.895rem; font-weight:600; font-variant-numeric:tabular-nums;
   line-height:1.45; padding:3px 7px;
 }
 .paper h3 { font-size:1.102rem; line-height:1.45; font-weight:600; text-wrap:pretty }
 .paper h3 a { color:var(--ink) }
-.paper h3 a:hover { color:var(--blue) }
+.paper h3 a:hover { color:var(--link) }
 .authors,.journal { margin-top:5px; color:var(--muted) }
 .journal { font-style:italic; margin-top:2px }
 .paper-links { display:flex; gap:15px; flex-wrap:wrap; margin-top:8px; align-items:center; line-height:1.5; font-size:.9rem; font-weight:500 }
@@ -238,8 +247,8 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
 
 @media (max-width:1120px) {
   body { padding:20px 20px 0 }
-  main { gap:19px; margin-top:19px }
-  .profile::before { width:42%; mask-image:linear-gradient(to right,transparent,#0003 52%,black) }
+  .profile::before { mask-image:linear-gradient(to right,transparent 12%,#0004 36%,black 63%) }
+  .affiliation { max-width:48vw }
   .position { font-size:1.13rem }
   .affiliation { font-size:.98rem }
   #sections { gap:18px }
@@ -253,7 +262,9 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
   #sections { gap:14px }
   .links,.profiles { gap:14px }
   .profiles { padding-left:14px }
-  .affiliation { max-width:540px }
+  .profile { padding-block:26px }
+  .links { font-size:.9rem; margin-top:16px }
+  .affiliation { max-width:46vw }
   h2 { font-size:1.81rem }
   .paper { gap:12px }
   #about p { font-size:1.025rem; line-height:1.7 }
@@ -261,20 +272,23 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
 @media (max-width:900px) {
   :root { --pad:25px; --nav:54px }
   body { max-width:808px; padding:16px 16px 0 }
-  main { grid-template-columns:100%; margin-top:18px }
+  main { grid-template-columns:100% }
+  main > .panel + .panel { padding-top:23px; border-top:1px solid var(--line) }
+  .side { border-left:0 }
   .profile { padding:28px 25px; gap:24px }
-  .portrait { width:132px }
-  .profile::before { mask-image:linear-gradient(to right,transparent,#0006) }
+  .portrait { width:clamp(106px, 15vw, 128px) }
+  .profile::before { mask-image:linear-gradient(to right,transparent 22%,#0004 42%,black 68%) }
+  h1 { font-size:clamp(33px,4.9vw,42px) }
   .position { font-size:1.04rem }
-  .affiliation { max-width:440px }
+  .affiliation { max-width: min(45vw, 372px); font-size:.91rem }
   .links { align-items:start; flex-direction:column; gap:12px; margin-top:14px }
   .profiles { padding:0; border:0 }
 }
 @media (max-width:1070px) {
   .js .menu-button { display:flex; height:var(--nav); color:var(--ink) }
   .js #sections {
-    display:none; position:absolute; top:calc(100% - 6px); left:0; right:0; background:white;
-    padding:8px var(--pad) 14px; border-radius:0 0 12px 12px; box-shadow:0 9px 14px #103e6917;
+    display:none; position:absolute; top:calc(100% - 6px); left:0; right:0; background:var(--page);
+    padding:8px var(--pad) 14px; border-radius:0 0 12px 12px; box-shadow:0 9px 14px #103d3917;
   }
   .js .menu-button[aria-expanded=true] + #sections { display:block }
   .js #sections a { min-height:44px; border-top:1px solid var(--line) }
@@ -287,19 +301,25 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
   :root { --pad:20px; --nav:52px }
   body { padding:10px 10px 0 }
   .profile { display:block; padding:24px 20px }
-  .profile::before { width:74%; height:53%; mask-image:linear-gradient(to right,transparent,#000a) }
-  .portrait { width:102px; float:left; margin-right:21px; border-width:2px; box-shadow:0 0 0 3px #ffffff38 }
-  h1 { margin:0; min-height:102px; display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(28px,6.6vw,41px); line-height:1.16 }
+  .profile::before {
+    bottom:auto;
+    width:min(55%, 300px);
+    aspect-ratio:640/270;
+    mask-image:linear-gradient(to right,transparent 9%,#0002 32%,black 66%),
+               linear-gradient(black 84%,transparent);
+    mask-composite:intersect;
+  }
+  .portrait { width:clamp(78px,17vw,98px); float:left; margin-right:16px; border-width:2px; box-shadow:0 0 0 3px #ffffff38 }
+  h1 { margin:0; min-height:clamp(78px,17vw,98px); display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(28px,6.6vw,41px); line-height:1.16 }
   h1 [lang="zh-Hans"] { margin-left:0; font-size:.68em }
   .position { clear:both; margin-top:19px; font-size:1.03rem }
-  .affiliation { font-size:.925rem; margin-top:4px; line-height:1.5 }
+  .affiliation { max-width:none; font-size:.925rem; margin-top:4px; line-height:1.5 }
   .links { margin-top:16px; font-size:.92rem }
   nav { font-size:.9rem }
   .extras { gap:12px }
   .language::before { margin-right:12px }
   .extras a .icon:first-child,.menu-button svg { margin-right:6px }
-  main { gap:14px; margin-top:14px }
-  .panel { padding:20px var(--pad) 22px }
+  .panel, main > .panel + .panel { padding:20px var(--pad) 22px }
   h2, .side h2 { font-size:1.63rem; padding-bottom:9px; min-height:42px }
   #about p { font-size:1rem; margin:13px 0 0; line-height:1.67 }
   .panel section + section { margin-top:28px }
@@ -318,9 +338,11 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
   .language::before { margin-right:10px }
 }
 @media (max-width:470px) {
-  .portrait { width:clamp(74px,20vw,91px); margin-right:16px }
-  h1 { min-height:clamp(74px,20vw,91px); font-size:clamp(23px,7.36vw,34px) }
-  h1 [lang="zh-Hans"] { font-size:clamp(19px,5.6vw,25px) }
+  .profile { padding:20px 16px }
+  .profile::before { width:51% }
+  .portrait { width:clamp(64px,18vw,82px); margin-right:13px }
+  h1 { min-height:clamp(64px,18vw,82px); font-size:clamp(22px,6.6vw,32px) }
+  h1 [lang="zh-Hans"] { font-size:clamp(17px,4.9vw,23px) }
   .position { font-size:.965rem }
   .profiles { gap:18px }
   nav { font-size:.86rem }
@@ -328,7 +350,11 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
 @media (max-width:375px) {
   :root { --pad:14px }
   .filters input::placeholder { font-size:.9rem }
-  .profile { padding:22px 14px }
+  .profile { padding:20px 14px }
+  .profile::before {
+    mask-image:linear-gradient(to right,transparent 35%,#0001 51%,black 73%),
+               linear-gradient(black 84%,transparent);
+  }
   .profiles { gap:12px; font-size:.845rem }
   .extras { gap:8px }
   .language::before { margin-right:8px }
@@ -346,7 +372,8 @@ html[lang=zh-Hans] #about p { line-height:1.95; letter-spacing:.015em }
   .position,.affiliation,.links { font-size:10pt }
   .links { margin-top:8px; gap:5px }
   .profiles { padding-left:0; gap:10px }
-  main { display:block }
+  main { display:block; background:white; overflow:visible }
+  .side { border:0 }
   h1 { font-size:26pt }
   h2,.side h2 { font-size:16pt; break-after:avoid }
   #projects { break-inside:avoid; margin:12pt 0 }
