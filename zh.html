@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://xiangchanzhu.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://xiangchanzhu.github.io/zh.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <meta property="og:title" content="朱湘禅 Xiangchan Zhu | 中国科学院数学与系统科学研究院应用数学研究所">
   <meta property="og:description" content="朱湘禅，中国科学院数学与系统科学研究院应用数学研究所研究员。主要研究方向为随机偏微分方程、随机分析与数学物理。">
   <meta property="og:url" content="https://xiangchanzhu.github.io/zh.html">
@@ -22,7 +22,7 @@
 <body id="top">
 <a class="skip" href="#about">跳到正文</a>
 <header class="profile">
-  <img class="portrait" src="assets/xiangchan-zhu.webp" width="178" height="178" alt="朱湘禅" fetchpriority="high">
+  <div class="portrait"><img src="assets/xiangchan-zhu.webp" width="178" height="178" alt="朱湘禅" fetchpriority="high"></div>
   <div class="identity">
     <h1><span lang="en">Xiangchan Zhu</span> <span lang="zh-Hans">朱湘禅</span></h1>
     <p class="position">研究员 <span>·</span> 应用数学研究所</p>
@@ -59,23 +59,24 @@
   </div>
 </nav>
 <main>
-  <div class="research panel">
-    <section id="about">
-      <h2>个人简介</h2>
-      <p>我的主要研究方向是随机偏微分方程（SPDEs）、随机分析和数学物理。目前，我研究带奇异噪声的随机偏微分方程、随机量子化、量子多体系统和随机流体方程。</p>
-    </section>
-    <section id="projects">
-      <h2>研究项目</h2>
-      <h3><a href="https://github.com/Humanize-Math/Humanize-Anderson" target="_blank" rel="noopener noreferrer">Humanize Anderson（四维 Anderson 模型）<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-      <p>项目提供两篇关于四维椭圆型 Anderson 模型的论文初稿及相应的 Lean 4 形式化证明。</p>
-    </section>
-    <section id="publications">
+  <section id="about" class="panel">
+    <h2>个人简介</h2>
+    <p>我的主要研究方向是随机偏微分方程（SPDEs）、随机分析和数学物理。目前，我研究带奇异噪声的随机偏微分方程、随机量子化、量子多体系统和随机流体方程。</p>
+  </section>
+  <section id="projects" class="panel side">
+    <h2><svg aria-hidden="true" class="icon project" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9.2 5v10L12 22l-9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.4 4.5l9.1 5v5L12 17l-4.5-2.5v-5l9.1-5"/></svg>研究项目</h2>
+    <h3 lang="en"><a href="https://github.com/Humanize-Math/Humanize-Anderson" target="_blank" rel="noopener noreferrer">Humanize Anderson (4D)<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+    <p>项目提供两篇关于四维椭圆型 Anderson 模型的论文初稿及相应的 Lean 4 形式化证明。</p>
+  </section>
+  <section id="publications" class="panel">
+    <div class="publication-header">
       <h2>学术论文</h2>
       <form class="filters enhanced" role="search">
         <label><svg aria-hidden="true" class="icon search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="搜索标题、作者、期刊或年份" aria-label="搜索论文"></label>
       </form>
-      <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button"><svg aria-hidden="true" class="icon reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/></svg>清空搜索</button></div>
-      <ol class="papers" role="list">
+    </div>
+    <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button"><svg aria-hidden="true" class="icon reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/></svg>清空搜索</button></div>
+    <ol class="papers" role="list">
         <li class="paper">
           <span class="year">2026</span>
           <div>
@@ -593,10 +594,9 @@
             <div class="paper-links"><a href="https://doi.org/10.1007/s11425-010-4001-z" target="_blank" rel="noopener noreferrer">期刊<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </li>
-      </ol>
-    </section>
-  </div>
-  <aside class="panel">
+    </ol>
+  </section>
+  <aside class="panel side">
     <section id="education">
       <h2><svg aria-hidden="true" class="icon school" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6c5 3.5 9 3.5 14 0v-6m3-1v6"/></svg>教育经历</h2>
       <ol class="timeline">

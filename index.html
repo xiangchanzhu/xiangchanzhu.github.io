@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://xiangchanzhu.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://xiangchanzhu.github.io/zh.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <meta property="og:title" content="Xiangchan Zhu (朱湘禅) | Institute of Applied Mathematics, AMSS, CAS">
   <meta property="og:description" content="Xiangchan Zhu, Professor at the Institute of Applied Mathematics, Chinese Academy of Sciences. Research in SPDEs, stochastic analysis and mathematical physics.">
   <meta property="og:url" content="https://xiangchanzhu.github.io/">
@@ -22,7 +22,7 @@
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <header class="profile">
-  <img class="portrait" src="assets/xiangchan-zhu.webp" width="178" height="178" alt="Xiangchan Zhu" fetchpriority="high">
+  <div class="portrait"><img src="assets/xiangchan-zhu.webp" width="178" height="178" alt="Xiangchan Zhu" fetchpriority="high"></div>
   <div class="identity">
     <h1><span lang="en">Xiangchan Zhu</span> <span lang="zh-Hans">朱湘禅</span></h1>
     <p class="position">Professor <span>·</span> Institute of Applied Mathematics</p>
@@ -59,23 +59,24 @@
   </div>
 </nav>
 <main>
-  <div class="research panel">
-    <section id="about">
-      <h2>About</h2>
-      <p>My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis and mathematical physics. I currently work on SPDEs with singular noise, stochastic quantization, quantum many-body systems and stochastic fluid equations.</p>
-    </section>
-    <section id="projects">
-      <h2>Projects</h2>
-      <h3><a href="https://github.com/Humanize-Math/Humanize-Anderson" target="_blank" rel="noopener noreferrer">Humanize Anderson (4D)<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-      <p>Two preliminary manuscripts and their Lean 4 formalizations for the four-dimensional elliptic Anderson model.</p>
-    </section>
-    <section id="publications">
+  <section id="about" class="panel">
+    <h2>About</h2>
+    <p>My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis and mathematical physics. I currently work on SPDEs with singular noise, stochastic quantization, quantum many-body systems and stochastic fluid equations.</p>
+  </section>
+  <section id="projects" class="panel side">
+    <h2><svg aria-hidden="true" class="icon project" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9.2 5v10L12 22l-9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.4 4.5l9.1 5v5L12 17l-4.5-2.5v-5l9.1-5"/></svg>Projects</h2>
+    <h3 lang="en"><a href="https://github.com/Humanize-Math/Humanize-Anderson" target="_blank" rel="noopener noreferrer">Humanize Anderson (4D)<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+    <p>Two preliminary manuscripts and their Lean 4 formalizations for the four-dimensional elliptic Anderson model.</p>
+  </section>
+  <section id="publications" class="panel">
+    <div class="publication-header">
       <h2>Publications</h2>
       <form class="filters enhanced" role="search">
         <label><svg aria-hidden="true" class="icon search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" placeholder="Title, author, journal or year" aria-label="Search publications"></label>
       </form>
-      <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button"><svg aria-hidden="true" class="icon reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/></svg>Clear search</button></div>
-      <ol class="papers" role="list">
+    </div>
+    <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button"><svg aria-hidden="true" class="icon reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/></svg>Clear search</button></div>
+    <ol class="papers" role="list">
         <li class="paper">
           <span class="year">2026</span>
           <div>
@@ -593,10 +594,9 @@
             <div class="paper-links"><a href="https://doi.org/10.1007/s11425-010-4001-z" target="_blank" rel="noopener noreferrer">Journal<svg aria-hidden="true" class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
           </div>
         </li>
-      </ol>
-    </section>
-  </div>
-  <aside class="panel">
+    </ol>
+  </section>
+  <aside class="panel side">
     <section id="education">
       <h2><svg aria-hidden="true" class="icon school" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6c5 3.5 9 3.5 14 0v-6m3-1v6"/></svg>Education</h2>
       <ol class="timeline">

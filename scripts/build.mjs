@@ -39,6 +39,7 @@ const drawings = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 2.5V7m9-4.5V7M3 10h18m-13 4h1m3 0h1m3 0h1m-9 3.5h1m3 0h1"/>',
   search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   reset: '<path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.8 8"/>',
+  project: '<path d="m12 2 9.2 5v10L12 22l-9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.4 4.5l9.1 5v5L12 17l-4.5-2.5v-5l9.1-5"/>',
   school: '<path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6c5 3.5 9 3.5 14 0v-6m3-1v6"/>',
   job: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 3 20 0m-10 1v3"/>',
   book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
@@ -123,7 +124,7 @@ function render(zh) {
   <link rel="alternate" hreflang="en" href="${homepage}">
   <link rel="alternate" hreflang="zh-Hans" href="${homepage}zh.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
@@ -134,7 +135,7 @@ function render(zh) {
 <body id="top">
 <a class="skip" href="#about">${t('Skip to content','跳到正文')}</a>
 <header class="profile">
-  <img class="portrait" src="assets/xiangchan-zhu.webp" width="178" height="178" alt="${t('Xiangchan Zhu','朱湘禅')}" fetchpriority="high">
+  <div class="portrait"><img src="assets/xiangchan-zhu.webp" width="178" height="178" alt="${t('Xiangchan Zhu','朱湘禅')}" fetchpriority="high"></div>
   <div class="identity">
     <h1><span lang="en">Xiangchan Zhu</span> <span lang="zh-Hans">朱湘禅</span></h1>
     <p class="position">${t('Professor <span>·</span> Institute of Applied Mathematics','研究员 <span>·</span> 应用数学研究所')}</p>
@@ -166,27 +167,27 @@ function render(zh) {
   </div>
 </nav>
 <main>
-  <div class="research panel">
-    <section id="about">
-      <h2>${label.about}</h2>
-      <p>${t('My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis and mathematical physics. I currently work on SPDEs with singular noise, stochastic quantization, quantum many-body systems and stochastic fluid equations.','我的主要研究方向是随机偏微分方程（SPDEs）、随机分析和数学物理。目前，我研究带奇异噪声的随机偏微分方程、随机量子化、量子多体系统和随机流体方程。')}</p>
-    </section>
-    <section id="projects">
-      <h2>${label.projects}</h2>
-      <h3>${external(anderson, t('Humanize Anderson (4D)','Humanize Anderson（四维 Anderson 模型）'))}</h3>
-      <p>${t('Two preliminary manuscripts and their Lean 4 formalizations for the four-dimensional elliptic Anderson model.','项目提供两篇关于四维椭圆型 Anderson 模型的论文初稿及相应的 Lean 4 形式化证明。')}</p>
-    </section>
-    <section id="publications">
+  <section id="about" class="panel">
+    <h2>${label.about}</h2>
+    <p>${t('My research focuses on stochastic partial differential equations (SPDEs), stochastic analysis and mathematical physics. I currently work on SPDEs with singular noise, stochastic quantization, quantum many-body systems and stochastic fluid equations.','我的主要研究方向是随机偏微分方程（SPDEs）、随机分析和数学物理。目前，我研究带奇异噪声的随机偏微分方程、随机量子化、量子多体系统和随机流体方程。')}</p>
+  </section>
+  <section id="projects" class="panel side">
+    <h2>${icon('project')}${label.projects}</h2>
+    <h3 lang="en">${external(anderson,'Humanize Anderson (4D)')}</h3>
+    <p>${t('Two preliminary manuscripts and their Lean 4 formalizations for the four-dimensional elliptic Anderson model.','项目提供两篇关于四维椭圆型 Anderson 模型的论文初稿及相应的 Lean 4 形式化证明。')}</p>
+  </section>
+  <section id="publications" class="panel">
+    <div class="publication-header">
       <h2>${label.publications}</h2>
       <form class="filters enhanced" role="search">
         <label>${icon('search')}<input type="search" name="q" placeholder="${t('Title, author, journal or year','搜索标题、作者、期刊或年份')}" aria-label="${t('Search publications','搜索论文')}"></label>
       </form>
-      <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button">${icon('reset')}${t('Clear search','清空搜索')}</button></div>
-      <ol class="papers" role="list">${papers.map(paper).join('')}
-      </ol>
-    </section>
-  </div>
-  <aside class="panel">
+    </div>
+    <div class="results" hidden><span role="status" aria-live="polite"></span><button type="button">${icon('reset')}${t('Clear search','清空搜索')}</button></div>
+    <ol class="papers" role="list">${papers.map(paper).join('')}
+    </ol>
+  </section>
+  <aside class="panel side">
     <section id="education">
       <h2>${icon('school')}${label.education}</h2>
       ${timeline(education)}
